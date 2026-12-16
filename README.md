@@ -1,8 +1,8 @@
-# Scott: delivered-cost comparison (MVP prototype)
+# Scout: delivered-cost comparison (MVP prototype)
 
 > **Status:** MVP prototype for fixed example orders, built on invented demo data. It makes no live supplier calls unless you enable the optional live connector, which is disabled by default. The offline test suite and the documented demo commands pass from a fresh install; the two browser tests need Playwright's Chromium and were skipped in that fresh run. See "Scope of these checks" below.
 
-Scott is an MVP prototype that compares the **delivered cost of one fixed order** across suppliers. It **refuses to
+Scout is an MVP prototype that compares the **delivered cost of one fixed order** across suppliers. It **refuses to
 rank** when the evidence does not support a ranking. The demo uses **invented suppliers only**: it shows fixed example
 orders, with no live prices and no form for arbitrary orders.
 
@@ -153,4 +153,4 @@ counters: they do not show what a provider bills.
 - **Provenance.** The tests and demos use invented fixtures and documented synthetic derivatives. No third-party page
   text, real supplier prices or real recorded evidence are included.
 - **Licence:** MIT, see [LICENSE](LICENSE).
-- **How it was built:** Scott was built with AI coding assistants (Claude Code). The tests in this repository check its behaviour.
+- **How it was built:** Scout was built with AI coding assistants (Claude Code). The tests in this repository check its behaviour.
