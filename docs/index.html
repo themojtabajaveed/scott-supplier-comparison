@@ -3,183 +3,211 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Scott: delivered-cost comparison, captured from the local demo UI</title>
+<title>Scott: delivered-cost comparison of one fixed order</title>
+<meta name="description" content="Scott compares the delivered cost of one fixed order across suppliers and refuses to rank when the evidence does not support it.">
 <style>
-:root{--bg:#f6f5f1;--fg:#1c1c1a;--muted:#5c5a53;--line:#d8d4c8;--card:#fff;--accent:#1f4e79;--on-accent:#fff;
---warn-bg:#ffefb8;--warn-fg:#3f2d00;--gap:#8a1c1c;--rec-bg:#dcebfa;--rec-fg:#0b3a66;--live-bg:#dff3e4;--live-fg:#0f4d24}
-
-@media (prefers-color-scheme:dark){:root{--bg:#151513;--fg:#ebeae4;--muted:#a8a59b;--line:#393832;--card:#1e1e1b;
---accent:#8dbbe8;--on-accent:#101010;--warn-bg:#4a3a06;--warn-fg:#ffe9a3;--gap:#f2a3a3;--rec-bg:#0f2f4d;--rec-fg:#bfdcfa;--live-bg:#123d22;--live-fg:#bfeccb}}
+/* Shared look for the project pages. Mirrors the palette and type of themojtabajaveed.netlify.app */
+:root{
+  --bg:#0a0a0c; --panel:#131316; --ink:#f5f1eb; --muted:#aaa59f; --accent:#d4a574; --line:#333033;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.banner{position:sticky;top:0;z-index:10;background:var(--warn-bg);color:var(--warn-fg);border-bottom:2px solid currentColor;
-padding:.6rem 1rem;font-weight:700;text-align:center}
-.banner.recorded{background:var(--rec-bg);color:var(--rec-fg)}
-.card.recorded{border-left:5px solid var(--rec-fg)}
-.banner.live{background:var(--live-bg);color:var(--live-fg)}
-.card.live{border-left:5px solid var(--live-fg)}
-.top{border-bottom:1px solid var(--line);background:var(--card)}
-.top div{max-width:62rem;margin:0 auto;padding:.7rem 1rem;display:flex;gap:1.25rem;align-items:baseline;flex-wrap:wrap}
-.top strong{font-size:1.1rem;letter-spacing:.02em}
-a{color:var(--accent)}
-main{max-width:62rem;margin:0 auto;padding:1.25rem 1rem 3rem}
-h1{font-size:1.7rem;margin:.5rem 0 .4rem}
-h2{font-size:1.25rem;margin:2rem 0 .5rem;padding-bottom:.25rem;border-bottom:1px solid var(--line)}
-h3{font-size:1.1rem}h4{font-size:1rem}h5{font-size:.95rem}
-.lead{font-size:1.1rem;max-width:46rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.2rem;margin:1rem 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));gap:1rem}
-.grid .card{margin:0}
-label{font-weight:600;display:block;margin:.4rem 0 .3rem}
-textarea,select{width:100%;font:inherit;padding:.55rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)}
-textarea{min-height:5.5rem;resize:vertical}
-.row{display:flex;gap:1rem;align-items:end;flex-wrap:wrap;margin-top:.6rem}
-.row>div{flex:1 1 16rem}
-button{font:inherit;font-weight:700;padding:.65rem 1.2rem;border:0;border-radius:6px;background:var(--accent);color:var(--on-accent);cursor:pointer}
-button[disabled]{opacity:.6;cursor:progress}
-table{border-collapse:collapse;width:100%;font-size:.92rem}
-th,td{border:1px solid var(--line);padding:.4rem .55rem;text-align:left;vertical-align:top}
-th{background:var(--bg)}
-
-.scroll{overflow-x:auto}
-code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em}
-pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);padding:.75rem;border-radius:6px}
-.src{color:var(--muted);font-size:.9em}
-.muted{color:var(--muted)}
-.state{display:inline-block;padding:.05rem .5rem;border:1px solid currentColor;border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace}
-.gaps li{color:var(--gap);margin:.25rem 0}
-ol.trace li{margin:.2rem 0}
-details{margin:.8rem 0}summary{cursor:pointer;font-weight:600}
-dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.25rem 1rem;margin:.5rem 0}dt{font-weight:600}
-dd{margin:0;min-width:0;overflow-wrap:anywhere}.state{max-width:100%;overflow-wrap:anywhere}
-details.how,details.ev{margin:.3rem 0}.ctx-sep ul{margin:.2rem 0;padding-left:1.1rem;font-size:.88em}
-.ctx-sep{margin:.25rem 0}details.how summary,details.ev summary{font-weight:400;font-size:.88em}
-details.how summary{color:var(--muted)}details.ev ul{margin:.3rem 0;padding-left:1.1rem}code{overflow-wrap:anywhere}
-details.how p{margin:.25rem 0;font-size:.9em}.cmp-ctx{color:var(--muted);font-size:.88em;margin:.2rem 0}
-footer{max-width:62rem;margin:0 auto;padding:1rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
-table.cmp td{min-width:9rem}table.cmp th[scope=row]{white-space:nowrap}
-.st{font-weight:700}.st.no,.st.disagree,.st.unrec{color:var(--gap)}.st.part,.st.review{color:var(--warn-fg)}
-.code{color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.78em}
-.cell-v{margin:0 0 .2rem}.cell-n{color:var(--muted);font-size:.86em;margin:.15rem 0}
-.coverage{font-weight:600}
-fieldset{border:0;padding:0;margin:.6rem 0}legend{font-weight:700;padding:0;margin-bottom:.2rem}
-label.opt{font-weight:400;margin:.25rem 0}label.opt input{margin-right:.4rem}
-details.own{margin-top:1.5rem}details.own>summary{font-size:1.05rem}
-details.tech{border-top:1px solid var(--line);margin-top:2rem;padding-top:.5rem}
-details.tech>summary{font-size:1.1rem}
-@media (max-width:640px){
-dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:.35rem}
-table.cmp,table.cmp tbody,table.cmp tr,table.cmp th,table.cmp td{display:block;width:100%}
-table.cmp thead{display:none}
-table.cmp tr{border:1px solid var(--line);border-radius:6px;margin:.7rem 0;background:var(--card)}
-table.cmp th[scope=row]{border:0;font-size:1.05rem}
-table.cmp td{border:0;border-top:1px solid var(--line);min-width:0}
-table.cmp td::before{content:attr(data-label);display:block;font-weight:700;margin-bottom:.2rem}
-}
-.cmp-claims{list-style:none;margin:0 0 .3rem;padding-left:0}
-.cmp-claims li{margin:.12rem 0}
-.cmp-ev{margin:.25rem 0}
-.cmp-ev summary,.cmp-miss summary,.cmp-rev summary{font-weight:400;color:var(--muted);font-size:.88em}
-.cmp-ev ul{margin:.3rem 0;padding-left:1.1rem}
-.cmp-miss,.cmp-rev{margin:.2rem 0}
-.cmp-miss p,.cmp-rev p{margin:.25rem 0;font-size:.92em;color:var(--muted)}
-.cmp-warn strong{color:var(--gap)}
-.cmp-cards{display:none}
-.cmp-card h3 small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
-.cmp-field{margin:.7rem 0}
-.cmp-field h4{margin:.2rem 0;color:var(--muted)}
-@media (max-width:56rem){.cmp-wrap{display:none}.cmp-cards{display:block}}
-.cmp-status{font-weight:700;margin:.35rem 0 .1rem}
-.cmp-none{color:var(--gap);font-weight:700;margin:.2rem 0}
-.cmp-review{background:var(--warn-bg);color:var(--warn-fg);padding:.25rem .45rem;border-radius:4px;margin:.3rem 0}
-.cmp th small{display:block;font-weight:400;color:var(--muted)}
-.home-cmp table.cmp td{min-width:0}.home-cmp table.cmp th[scope=row]{white-space:normal}
-.home-cmp .code{overflow-wrap:break-word}
-@media (max-width:56rem){
-.home-cmp table.cmp,.home-cmp table.cmp tbody,.home-cmp table.cmp tr,.home-cmp table.cmp th,
-.home-cmp table.cmp td{display:block;width:100%}
-.home-cmp table.cmp thead{display:none}
-.home-cmp table.cmp tr{border:1px solid var(--line);border-radius:6px;margin:.7rem 0;background:var(--card)}
-.home-cmp table.cmp th[scope=row]{border:0;font-size:1.05rem}
-.home-cmp table.cmp td{border:0;border-top:1px solid var(--line)}
-.home-cmp table.cmp td::before{content:attr(data-label);display:block;font-weight:700;margin-bottom:.2rem}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:radial-gradient(ellipse at 90% 0,#211a14 0,transparent 42%),var(--bg);
+  color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:5px;text-decoration-color:#4a4644}
+a:hover{color:var(--accent);text-decoration-color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+p{margin:0 0 18px;color:var(--muted)}
+h1,h2,h3,h4{font-weight:400;margin:0}
+h1,h2{font-family:var(--serif);letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(38px,5vw,64px)}
+h2{font-size:clamp(26px,3vw,38px);margin-bottom:18px}
+h3{font-size:20px;line-height:1.35}
+strong{color:var(--ink);font-weight:600}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+nav.top{border-bottom:1px solid var(--line)}
+.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.wordmark{font:22px var(--serif);text-decoration:none;letter-spacing:-.01em}
+.navlinks{display:flex;gap:26px;font-size:14px;flex-wrap:wrap}
+.navlinks a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.hero{padding:64px 0 40px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:18px}
+.hero p.lede{font-size:19px;max-width:640px;margin:20px 0 0;color:var(--muted)}
+.stat{margin-top:34px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.stat .big{font-family:var(--serif);font-size:clamp(34px,4.4vw,54px);line-height:1;letter-spacing:-.03em;color:var(--ink)}
+.stat .what{font-size:15px;color:var(--muted);max-width:420px;line-height:1.5}
+.section{padding:56px 0;border-bottom:1px solid var(--line)}
+.section > .wrap > p.intro{max-width:660px;font-size:17px}
+.sub{font-size:13px;color:var(--muted);margin-top:-6px}
+table.data{width:100%;border-collapse:collapse;margin-top:8px;table-layout:fixed}
+table.data th{text-align:left;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);
+  font-weight:500;padding:0 14px 12px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+table.data td{padding:18px 14px 18px 0;border-bottom:1px solid #242225;vertical-align:top;font-size:15px}
+table.data td.tier{white-space:nowrap}
+table.data td.why{padding-right:0}
+.badge{display:inline-block;font-size:11px;letter-spacing:1px;padding:3px 8px;border-radius:3px;border:1px solid #69543f;color:var(--accent)}
+.badge.t1{border-color:var(--accent);background:rgba(212,165,116,.12);color:#f0c9a0}
+.notice{color:var(--ink)}
+.notice a{text-decoration:none;color:var(--ink)}
+.notice a:hover{color:var(--accent)}
+.why{color:var(--muted);font-size:14px;line-height:1.5}
+.value{white-space:nowrap}
+.proof{padding:56px 0 72px}
+.proof h2{font-size:clamp(22px,2.4vw,30px)}
+pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.6;
+  background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px 20px;overflow-x:auto;color:#ddd8d1}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;color:#e6e1da}
+details{border:1px solid var(--line);border-radius:4px;background:var(--panel);margin:14px 0 0}
+details summary{cursor:pointer;padding:14px 18px;font-size:14px;color:var(--ink)}
+details summary:hover{color:var(--accent)}
+details pre{border:0;border-top:1px solid var(--line);border-radius:0;margin:0}
+.callout{border-left:3px solid var(--accent);background:var(--panel);padding:20px 24px;margin:26px 0 0;border-radius:0 4px 4px 0}
+.callout p{font-size:14px;margin:0;color:var(--muted)}
+.callout strong{color:var(--ink)}
+footer{padding:44px 0 60px;font-size:14px}
+footer p{font-size:14px;margin:0 0 8px}
+.quote{border-left:3px solid var(--accent);padding:2px 0 2px 22px;margin:32px 0 0}
+.qlabel{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:0}
+.quote blockquote{font-family:var(--serif);font-size:clamp(19px,2.2vw,26px);line-height:1.45;margin:12px 0 10px;color:var(--ink)}
+.quote figcaption{font-size:13px;color:var(--muted);margin:0}
+.actions{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 20px;border-radius:4px;
+  background:var(--accent);color:var(--bg);text-decoration:none;font-size:14px;font-weight:600}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.textlink{font-size:14px;min-height:44px;display:inline-flex;align-items:center}
+@media (max-width:760px){
+  .wrap{padding:0 20px}
+  .nav{flex-wrap:nowrap;min-height:60px;gap:12px}
+  .wordmark{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .navlinks{gap:14px;font-size:12px;flex-shrink:0}
+  .hero{padding:44px 0 32px}
+  .section{padding:40px 0}
+  table.data thead{display:none}
+  table.data,table.data tbody,table.data tr,table.data td{display:block;width:100%}
+  table.data tr{border:1px solid var(--line);border-radius:4px;background:var(--panel);padding:16px 18px;margin-bottom:14px}
+  table.data td{border:0;padding:2px 0;font-size:15px}
+  table.data td::before{content:attr(data-label) " ";color:var(--muted);font-size:11px;letter-spacing:1.2px;text-transform:uppercase;display:block;margin-top:8px}
+  table.data td:first-child::before{display:none}
+  table.data td.tier{margin-bottom:6px}
 }
 
-.m1-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 1rem}
-.m1-tab{padding:.35rem .8rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg)}
-.m1-tab.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
-.m1-kind{font-weight:600;margin:.2rem 0}.m1-sentence{font-size:1.12rem;line-height:1.5;margin:.5rem 0}
-.m1-rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
-.m1-row{margin:0}.m1-row h3{margin:.1rem 0 .3rem}.m1-total{font-size:1.25rem;font-weight:700;margin:.2rem 0}
-.m1-id{font-size:.75em;opacity:.7;margin-left:.3rem}.m1-reason{margin:.2rem 0 .4rem}.m1-basis{margin:.3rem 0;padding-left:1.1rem;font-size:.92em}
-/* page-level additions for this static capture; the app's own rules above are unchanged */
-.banner{position:static}
-.cap{margin:2.6rem 0 0}
-.cap h2{font-size:1.15rem;margin:0 0 .35rem;padding-top:.2rem}
-.capnote{color:var(--muted);font-size:.92rem;margin:0 0 .8rem}
-.framed{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--bg)}
-.framed .banner{border-bottom:2px solid currentColor}
-.framed main{padding:0 1rem 1.25rem}
-.wrap{max-width:62rem;margin:0 auto;padding:1.4rem 1rem 4rem}
-h1.page{font-size:1.6rem;line-height:1.25;margin:.2rem 0 .5rem}
-.lead{font-size:1.05rem}
-.note{border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:6px;padding:.85rem 1rem;margin:1.1rem 0;background:var(--card)}
-pre.cmd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.84rem;line-height:1.5;padding:.9rem 1rem;overflow-x:auto;border-radius:6px;background:var(--card);border:1px solid var(--line)}
-nav.jump{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2rem 0 0}
-nav.jump a{font-size:.9rem;padding:.35rem .6rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);text-decoration:none}
-footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+.scenario{padding:34px 0;border-top:1px solid var(--line)}
+.scenario:first-of-type{border-top:0;padding-top:8px}
+.scenario h3{font-family:var(--serif);font-size:24px;letter-spacing:-.02em;margin:4px 0 12px}
+.scenario .eyebrow{margin-bottom:6px}
+.claim{font-size:17px;color:var(--ink);max-width:720px;margin:0 0 6px}
+.scenario table.data{margin-top:14px}
+.scenario td.why{font-size:13px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1 class="page">Scott: delivered-cost comparison, captured from the local demo UI</h1>
-<p class="lead">Scott compares the delivered cost of one fixed order across suppliers and refuses to rank when the
-evidence does not support a ranking. This page is a static capture of the repository's own demo UI: the same
-Python code rendered these pages locally, and they are published here unchanged apart from the navigation.</p>
-<div class="note">
-<p><strong>Synthetic: invented mills, not supplier facts.</strong> Every supplier, price and quote below is invented
-demo data on reserved <code>.example</code> addresses, as the app's own banner says on each page. There are no live
-supplier calls and no real prices on this page. The repository is an MVP prototype for fixed example orders.</p>
-</div>
-<h2>How this page was made</h2>
-<pre class="cmd">git clone https://github.com/themojtabajaveed/scott-supplier-comparison
+<nav class="top"><div class="wrap nav">
+  <a class="wordmark" href="https://themojtabajaveed.netlify.app/">Mojtaba Javeed Siddiqui</a>
+  <div class="navlinks">
+    <a href="https://themojtabajaveed.netlify.app/#projects">All projects</a>
+    <a href="https://github.com/themojtabajaveed/scott-supplier-comparison">Source</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow">Scott &middot; supplier comparison</span>
+  <h1>The cheaper price is not the cheaper order.</h1>
+  <p class="lede">Scott compares the delivered cost of one fixed order across suppliers, line by line: product price,
+  delivery rule, VAT basis, minimum order. When the evidence cannot support a ranking it says so instead of guessing.</p>
+  <div class="stat">
+    <span class="big">&pound;64.00</span>
+    <span class="what">delivered for 4 &times; 16&nbsp;kg to England mainland, against &pound;67.95 at the supplier whose
+    product price is &pound;2 lower. The delivery charge decides it, not the list price.</span>
+  </div>
+  <div class="actions">
+    <a class="btn" href="#scenarios">See the five scenarios</a>
+    <a class="textlink" href="https://github.com/themojtabajaveed/scott-supplier-comparison">Read the code</a>
+  </div>
+</div></header>
+
+<section class="section" id="scenarios"><div class="wrap">
+  <h2>Five fixed scenarios, scored end to end</h2>
+  <p class="intro">Each scenario is one order answered against invented suppliers. 3 of the five produce a
+  ranking; the rest refuse, exclude or abstain, and say why. These are the demo app's own outputs, captured from the
+  local server.</p>
+    <article class="scenario" id="s1">
+      <span class="eyebrow">S1 &middot; Order answered: 4 × 16kg to England mainland</span>
+      <h3>Ranking with known, consistent VAT: delivery decides the winner</h3>
+      <p class="claim">Lowest delivered among the 2 suppliers with verified prices: Demo Mill A (invented) £64.00. Demo Mill B (invented) has the lower product price (£62.00) but costs more delivered (£67.95).</p>
+      <table class="data"><thead><tr><th>Supplier (invented)</th><th>Delivered</th><th>Status</th></tr></thead>
+      <tbody><tr><td class="notice">Demo Mill A (invented)</td><td class="value">£64.00 delivered, inc VAT</td><td class="why">Eligible</td></tr>
+<tr><td class="notice">Demo Mill B (invented)</td><td class="value">£67.95 delivered, inc VAT</td><td class="why">Eligible</td></tr></tbody></table>
+    </article>
+    <article class="scenario" id="s2">
+      <span class="eyebrow">S2 &middot; Order answered: 4 × 16kg to England mainland</span>
+      <h3>Mixed VAT basis with an explicitly quoted rate: normalised, then ranked</h3>
+      <p class="claim">Lowest delivered among the 2 suppliers with verified prices: Demo Mill F (invented) £67.20 inc VAT (Demo Mill E (invented) £69.00 inc VAT). Compared VAT-inclusive: Demo Mill F (invented) £56.00 ex VAT is £67.20 inc VAT at the quoted 20% (&quot;SYNTHETIC: all prices exclude VAT at 20%&quot;).</p>
+      <table class="data"><thead><tr><th>Supplier (invented)</th><th>Delivered</th><th>Status</th></tr></thead>
+      <tbody><tr><td class="notice">Demo Mill E (invented)</td><td class="value">£69.00 delivered, inc VAT</td><td class="why">Eligible</td></tr>
+<tr><td class="notice">Demo Mill F (invented)</td><td class="value">£67.20 delivered, inc VAT</td><td class="why">Eligible</td></tr></tbody></table>
+    </article>
+    <article class="scenario" id="s3">
+      <span class="eyebrow">S3 &middot; Order answered: 4 × 16kg to England mainland</span>
+      <h3>Pack written two equivalent ways: ranked</h3>
+      <p class="claim">Lowest delivered among the 2 suppliers with verified prices: Demo Mill G (invented) £69.85. Next: Demo Mill H (invented) £71.50 (£1.65 more). Prices read 25 Nov 2026; delivery quotes undated.</p>
+      <table class="data"><thead><tr><th>Supplier (invented)</th><th>Delivered</th><th>Status</th></tr></thead>
+      <tbody><tr><td class="notice">Demo Mill G (invented)</td><td class="value">£69.85 delivered, inc VAT</td><td class="why">Eligible</td></tr>
+<tr><td class="notice">Demo Mill H (invented)</td><td class="value">£71.50 delivered, inc VAT</td><td class="why">Eligible</td></tr></tbody></table>
+    </article>
+    <article class="scenario" id="s4">
+      <span class="eyebrow">S4 &middot; Order answered: 4 × 16kg to England mainland</span>
+      <h3>Conflicting and excluded mills beside one verified mill: no ranking</h3>
+      <p class="claim">Only one supplier could be verified, so there is no ranking: Demo Mill A (invented) £64.00 delivered. Demo Mill C (invented) could not be verified: its page shows conflicting prices. Demo Mill D (invented) excluded: minimum order value £100 not met.</p>
+      <table class="data"><thead><tr><th>Supplier (invented)</th><th>Delivered</th><th>Status</th></tr></thead>
+      <tbody><tr><td class="notice">Demo Mill A (invented)</td><td class="value">£64.00 delivered, inc VAT</td><td class="why">Eligible</td></tr>
+<tr><td class="notice">Demo Mill C (invented)</td><td class="value">Not verified</td><td class="why"></td></tr>
+<tr><td class="notice">Demo Mill D (invented)</td><td class="value">Excluded</td><td class="why"></td></tr></tbody></table>
+    </article>
+    <article class="scenario" id="s5">
+      <span class="eyebrow">S5 &middot; Order answered: 4 × 16kg to England mainland</span>
+      <h3>NEGATIVE: VAT basis unknown on both verified mills: ranking refused</h3>
+      <p class="claim">No ranking: the VAT basis is not confirmed for every price and charge, so the 2 quoted totals are not compared. Each card shows its total and reason.</p>
+      <table class="data"><thead><tr><th>Supplier (invented)</th><th>Delivered</th><th>Status</th></tr></thead>
+      <tbody><tr><td class="notice">Demo Mill P (invented)</td><td class="value">Quoted total £64.00, VAT not confirmed</td><td class="why">Eligible</td></tr>
+<tr><td class="notice">Demo Mill Q (invented)</td><td class="value">Quoted total £67.95, VAT not confirmed</td><td class="why">Eligible</td></tr></tbody></table>
+    </article>
+</div></section>
+
+<section class="proof"><div class="wrap">
+  <h2>How this page was made</h2>
+  <p class="intro">The repository's demo UI was run locally on its own invented data, and each scenario page was
+  captured from it. The numbers above are the ones the app printed.</p>
+  <pre>git clone https://github.com/themojtabajaveed/scott-supplier-comparison
 cd scott-supplier-comparison
 python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
 python3 -S scripts/scout_ui_demo.py --port 8017      # explicit demo mode, offline
-curl http://127.0.0.1:8017/m1?s=s1                   # and s2, s3, s4, s5, s=recorded, /comparison</pre>
-<p>Captured on 29 December 2026 from a fresh clone. The pages below are the HTML the server returned for those
-requests; the app's top navigation and its scenario tabs pointed at a local server, so the tabs here jump between
-the sections on this page instead.</p>
-<nav class="jump"><a href="#s1">S1 Delivery decides the winner</a><a href="#s2">S2 Mixed VAT, quoted rate</a><a href="#s3">S3 Same pack, written two ways</a><a href="#s4">S4 Conflicting and excluded</a><a href="#s5">S5 VAT unknown: no ranking</a></nav>
-<section id="s1" class="cap">
-<h2>S1 Delivery decides the winner</h2>
-<p class="capnote">Captured page: <code>GET /m1?s=s1</code> on the local demo server. Known, consistent vat: the delivery charge decides the winner.</p>
-<div class="framed"><div class="banner" role="note">Synthetic: invented mills, not supplier facts</div><main><h1>M1 comparison</h1><p class="m1-kind">Invented demonstration: Ranking with known, consistent VAT: delivery decides the winner</p><div class="card m1-claim"><p class="m1-order"><strong>Order answered:</strong> 4 &times; 16kg to England mainland</p><p class="m1-sentence">Lowest delivered among the 2 suppliers with verified prices: Demo Mill A (invented) £64.00. Demo Mill B (invented) has the lower product price (£62.00) but costs more delivered (£67.95).</p><p class="muted"><strong>Evidence date:</strong> undated invented quotes</p></div><div class="m1-rows"><div class="card m1-row"><h3>Demo Mill A (invented)</h3><p class="m1-total">£64.00 delivered, inc VAT</p><ul class="m1-basis"><li>product price quoted VAT-inclusive</li><li>delivery free under the quoted threshold</li></ul><p class="muted">Eligible</p><details class="ev"><summary>Evidence and details (1 exact quote)</summary><ul><li><span class="muted">delivery rule applied:</span> &ldquo;SYNTHETIC: free delivery on orders over £50&rdquo;</li></ul></details></div><div class="card m1-row"><h3>Demo Mill B (invented)</h3><p class="m1-total">£67.95 delivered, inc VAT</p><ul class="m1-basis"><li>standard delivery charge: £5.95</li><li>product price quoted VAT-inclusive</li><li>delivery charge quoted VAT-inclusive</li></ul><p class="muted">Eligible</p><details class="ev"><summary>Evidence and details (1 exact quote)</summary><ul><li><span class="muted">delivery rule applied:</span> &ldquo;SYNTHETIC: standard delivery £5.95 inc VAT&rdquo;</li></ul></details></div></div><p class="muted">Prices count only when a structured offer record confirms them; page text is never read as a price. Suppliers are ranked only on the same order and a known, matching VAT basis. This page fetches nothing.</p></main></div>
-</section>
-<section id="s2" class="cap">
-<h2>S2 Mixed VAT, quoted rate</h2>
-<p class="capnote">Captured page: <code>GET /m1?s=s2</code> on the local demo server. Mixed vat bases, converted only at the quoted 20%.</p>
-<div class="framed"><div class="banner" role="note">Synthetic: invented mills, not supplier facts</div><main><h1>M1 comparison</h1><p class="m1-kind">Invented demonstration: Mixed VAT basis with an explicitly quoted rate: normalised, then ranked</p><div class="card m1-claim"><p class="m1-order"><strong>Order answered:</strong> 4 &times; 16kg to England mainland</p><p class="m1-sentence">Lowest delivered among the 2 suppliers with verified prices: Demo Mill F (invented) £67.20 inc VAT (Demo Mill E (invented) £69.00 inc VAT). Compared VAT-inclusive: Demo Mill F (invented) £56.00 ex VAT is £67.20 inc VAT at the quoted 20% (&quot;SYNTHETIC: all prices exclude VAT at 20%&quot;).</p><p class="muted"><strong>Evidence date:</strong> undated invented quotes</p></div><div class="m1-rows"><div class="card m1-row"><h3>Demo Mill E (invented)</h3><p class="m1-total">£69.00 delivered, inc VAT</p><ul class="m1-basis"><li>standard delivery charge: £5.00</li><li>product price quoted VAT-inclusive</li><li>delivery charge quoted VAT-inclusive</li></ul><p class="muted">Eligible</p><details class="ev"><summary>Evidence and details (1 exact quote)</summary><ul><li><span class="muted">delivery rule applied:</span> &ldquo;SYNTHETIC: standard delivery £5.00 inc VAT&rdquo;</li></ul></details></div><div class="card m1-row"><h3>Demo Mill F (invented)</h3><p class="m1-total">£67.20 delivered, inc VAT</p><p class="m1-reason">Converted from £56.00 ex VAT at the quoted 20%</p><ul class="m1-basis"><li>standard delivery charge: £4.00</li><li>product price quoted VAT-exclusive</li><li>delivery charge quoted VAT-exclusive</li></ul><p class="muted">Eligible</p><details class="ev"><summary>Evidence and details (2 exact quotes)</summary><ul><li><span class="muted">delivery rule applied:</span> &ldquo;SYNTHETIC: standard delivery £4.00 ex VAT&rdquo;</li><li><span class="muted">VAT rate quoted:</span> &ldquo;SYNTHETIC: all prices exclude VAT at 20%&rdquo;</li></ul></details></div></div><p class="muted">Prices count only when a structured offer record confirms them; page text is never read as a price. Suppliers are ranked only on the same order and a known, matching VAT basis. This page fetches nothing.</p></main></div>
-</section>
-<section id="s3" class="cap">
-<h2>S3 Same pack, written two ways</h2>
-<p class="capnote">Captured page: <code>GET /m1?s=s3</code> on the local demo server. The same pack written two ways in the supplier data.</p>
-<div class="framed"><div class="banner" role="note">Synthetic: invented mills, not supplier facts</div><main><h1>M1 comparison</h1><p class="m1-kind">Invented demonstration: Pack written two equivalent ways: ranked</p><div class="card m1-claim"><p class="m1-order"><strong>Order answered:</strong> 4 &times; 16kg to England mainland</p><p class="m1-sentence">Lowest delivered among the 2 suppliers with verified prices: Demo Mill G (invented) £69.85. Next: Demo Mill H (invented) £71.50 (£1.65 more). Prices read 25 Nov 2026; delivery quotes undated.</p><p class="muted"><strong>Evidence date:</strong> undated invented quotes</p></div><div class="m1-rows"><div class="card m1-row"><h3>Demo Mill G (invented)</h3><p class="m1-total">£69.85 delivered, inc VAT</p><ul class="m1-basis"><li>standard delivery charge: £3.85</li><li>product price quoted VAT-inclusive</li><li>delivery charge quoted VAT-inclusive</li></ul><p class="muted">Eligible</p><details class="ev"><summary>Evidence and details (1 exact quote)</summary><ul><li><span class="muted">delivery rule applied:</span> &ldquo;SYNTHETIC: standard delivery £3.85 inc VAT&rdquo;</li></ul></details></div><div class="card m1-row"><h3>Demo Mill H (invented)</h3><p class="m1-total">£71.50 delivered, inc VAT</p><ul class="m1-basis"><li>standard delivery charge: £4.50</li><li>product price quoted VAT-inclusive</li><li>delivery charge quoted VAT-inclusive</li></ul><p class="muted">Eligible</p><details class="ev"><summary>Evidence and details (1 exact quote)</summary><ul><li><span class="muted">delivery rule applied:</span> &ldquo;SYNTHETIC: standard delivery £4.50 inc VAT&rdquo;</li></ul></details></div></div><p class="muted">Prices count only when a structured offer record confirms them; page text is never read as a price. Suppliers are ranked only on the same order and a known, matching VAT basis. This page fetches nothing.</p></main></div>
-</section>
-<section id="s4" class="cap">
-<h2>S4 Conflicting and excluded</h2>
-<p class="capnote">Captured page: <code>GET /m1?s=s4</code> on the local demo server. Conflicting prices and an unmet minimum order.</p>
-<div class="framed"><div class="banner" role="note">Synthetic: invented mills, not supplier facts</div><main><h1>M1 comparison</h1><p class="m1-kind">Invented demonstration: Conflicting and excluded mills beside one verified mill: no ranking</p><div class="card m1-claim"><p class="m1-order"><strong>Order answered:</strong> 4 &times; 16kg to England mainland</p><p class="m1-sentence">Only one supplier could be verified, so there is no ranking: Demo Mill A (invented) £64.00 delivered. Demo Mill C (invented) could not be verified: its page shows conflicting prices. Demo Mill D (invented) excluded: minimum order value £100 not met.</p><p class="muted"><strong>Evidence date:</strong> undated invented quotes</p></div><div class="m1-rows"><div class="card m1-row"><h3>Demo Mill A (invented)</h3><p class="m1-total">£64.00 delivered, inc VAT</p><ul class="m1-basis"><li>product price quoted VAT-inclusive</li><li>delivery free under the quoted threshold</li></ul><p class="muted">Eligible</p><details class="ev"><summary>Evidence and details (1 exact quote)</summary><ul><li><span class="muted">delivery rule applied:</span> &ldquo;SYNTHETIC: free delivery on orders over £50&rdquo;</li></ul></details></div><div class="card m1-row"><h3>Demo Mill C (invented)</h3><p class="m1-total">Not verified</p><p class="m1-reason">Conflicting prices: store record £15.50 vs structured data £14.00</p><p class="muted"></p><p class="muted">No quotes were used for this supplier.</p></div><div class="card m1-row"><h3>Demo Mill D (invented)</h3><p class="m1-total">Excluded</p><p class="m1-reason">Minimum order value £100 not met</p><p class="muted"></p><details class="ev"><summary>Evidence and details (1 exact quote)</summary><ul><li><span class="muted">eligibility rule:</span> &ldquo;SYNTHETIC: minimum order value £100&rdquo;</li></ul></details></div></div><p class="muted">Prices count only when a structured offer record confirms them; page text is never read as a price. Suppliers are ranked only on the same order and a known, matching VAT basis. This page fetches nothing.</p></main></div>
-</section>
-<section id="s5" class="cap">
-<h2>S5 VAT unknown: no ranking</h2>
-<p class="capnote">Captured page: <code>GET /m1?s=s5</code> on the local demo server. Vat basis not confirmed: totals shown, no ranking.</p>
-<div class="framed"><div class="banner" role="note">Synthetic: invented mills, not supplier facts</div><main><h1>M1 comparison</h1><p class="m1-kind">Invented demonstration: NEGATIVE: VAT basis unknown on both verified mills: ranking refused</p><div class="card m1-claim"><p class="m1-order"><strong>Order answered:</strong> 4 &times; 16kg to England mainland</p><p class="m1-sentence">No ranking: the VAT basis is not confirmed for every price and charge, so the 2 quoted totals are not compared. Each card shows its total and reason.</p><details class="how"><summary>Full claim wording</summary><p>No ranking: the 2 suppliers with verified prices are not on a comparable cost basis (VAT basis not stated for: Demo Mill P (invented) product price, Demo Mill Q (invented) product price, Demo Mill Q (invented) delivery charge). Delivered totals as quoted: Demo Mill P (invented) £64.00 (product price VAT basis not stated; delivery free under the quoted threshold); Demo Mill Q (invented) £67.95 (product price VAT basis not stated; delivery charge VAT basis not stated in the quotes).</p></details><p class="muted"><strong>Evidence date:</strong> undated invented quotes</p></div><div class="m1-rows"><div class="card m1-row"><h3>Demo Mill P (invented)</h3><p class="m1-total">Quoted total £64.00, VAT not confirmed</p><ul class="m1-basis"><li>product price VAT basis not stated</li><li>delivery free under the quoted threshold</li></ul><p class="muted">Eligible</p><details class="ev"><summary>Evidence and details (1 exact quote)</summary><ul><li><span class="muted">delivery rule applied:</span> &ldquo;SYNTHETIC: free delivery on orders over £50&rdquo;</li></ul></details></div><div class="card m1-row"><h3>Demo Mill Q (invented)</h3><p class="m1-total">Quoted total £67.95, VAT not confirmed</p><ul class="m1-basis"><li>standard delivery charge: £5.95</li><li>product price VAT basis not stated</li><li>delivery charge VAT basis not stated in the quotes</li></ul><p class="muted">Eligible</p><details class="ev"><summary>Evidence and details (1 exact quote)</summary><ul><li><span class="muted">delivery rule applied:</span> &ldquo;SYNTHETIC: standard delivery £5.95&rdquo;</li></ul></details></div></div><p class="muted">Prices count only when a structured offer record confirms them; page text is never read as a price. Suppliers are ranked only on the same order and a known, matching VAT basis. This page fetches nothing.</p></main></div>
-</section>
-<footer>
-<p>Code and tests: <a href="https://github.com/themojtabajaveed/scott-supplier-comparison">github.com/themojtabajaveed/scott-supplier-comparison</a> (MIT). Built with AI coding assistance.</p>
-<p>This page is a static capture of local output, not a running service. The app's own pages carry the synthetic-data banner on every screen.</p>
-</footer>
-</div>
+curl http://127.0.0.1:8017/m1?s=s1                   # and s2, s3, s4, s5</pre>
+  <details>
+    <summary>What each scenario was asked</summary>
+    <pre>S1: Order answered: 4 × 16kg to England mainland
+S2: Order answered: 4 × 16kg to England mainland
+S3: Order answered: 4 × 16kg to England mainland
+S4: Order answered: 4 × 16kg to England mainland
+S5: Order answered: 4 × 16kg to England mainland</pre>
+  </details>
+  <div class="callout">
+    <p><strong>Synthetic: invented mills, not supplier facts.</strong> The prices are invented demo data on reserved
+    <code>.example</code> addresses; the comparison logic, the eligibility rules and the tie-breaking are the real work.
+    There are no live supplier calls and no real prices on this page. Scott is an MVP prototype for fixed example
+    orders, and it fails closed rather than guess.</p>
+  </div>
+  <div class="actions">
+    <a class="textlink" href="https://github.com/themojtabajaveed/scott-supplier-comparison">Source on GitHub</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Scott is an MVP prototype: delivered-cost comparison for fixed example orders, MIT licensed, 505 offline tests
+  passing. Built with AI coding assistance.</p>
+  <p>This page is a static capture of local output, not a running service.
+  <a href="https://themojtabajaveed.netlify.app/">More work</a>.</p>
+</div></footer>
 </body>
 </html>
