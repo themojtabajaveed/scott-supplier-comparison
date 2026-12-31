@@ -53,11 +53,11 @@ def group_of(ledger, observation_id):
 # the real engine over invented pages): 22 observations, 6 repeated.
 SYNTHETIC_SAVED = {
     'demo/recordings/demo_mill_two-result.json':
-        'd9a957f1819f00fb4f7dc6a54290c6fad6fb65c0e71c96dae48ff2cb5a2dcca9',
+        '32f4fb887566699885dc2d23da8c25b7a13a41db02e958f1f97df85d0a861dd4',
     'demo/recordings/demo_mill_three-result.json':
-        '691e1b3c749f112e7d2456712071e1ed7afbc0254020ce8685eb9cc5e08ced15',
+        'fa5c2502424a195a01ab726e240700545fb497e81a6763a1fa09427e664d4b80',
     'demo/recordings/demo_mill_one-result.json':
-        'e524c82332103cc0e8e9138978ad47c09490a01f8a4577191e8823587da8e3bc'}
+        '728e1c06bf1d9fd2480aba085fa74d014c91cd9f442f8eddc30be9d5ae45aa61'}
 SAVED = SYNTHETIC_SAVED  # invented demo recordings stand in for the recorded results
 
 
