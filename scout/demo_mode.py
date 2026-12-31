@@ -33,7 +33,7 @@ def apply_to_ui(ui, setattr_=setattr, banner=False):
         setattr_(ui, 'RECORDED_DATE', RUN_DATE)
         setattr_(ui, 'RECORDED_HEADING', 'Invented demo recordings, %s')
         setattr_(ui, 'RECORDED_INTRO', '<p><strong>Invented demo data, not real.</strong> These recordings (%s) were '
-                                       'produced offline by Scott\'s engine over invented pages for invented mills on '
+                                       'produced offline by Scout\'s engine over invented pages for invented mills on '
                                        'reserved .example addresses. They are not supplier facts.</p>')
     return data
 
