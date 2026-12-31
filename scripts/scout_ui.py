@@ -1,4 +1,4 @@
-"""Private local web UI for Scott's offline sample-data demo.
+"""Private local web UI for Scout's offline sample-data demo.
 
 Python standard library only. Binds 127.0.0.1. Serves GET pages; the only
 POST is /run, which plans the question and, when the plan is ready, runs the
@@ -45,7 +45,7 @@ BANNER = 'Sample-data demonstration, not current prices or live data.'
 RECORDED_BANNER = 'Recorded live run, 30 October 2026 - real public pages, read-only playback, not a fresh run.'
 RECORDED_DATE = '30 October 2026'
 RECORDED_HEADING = 'Recorded live runs, %s'  # demo mode (scout/demo_mode.py) replaces these two with invented wording
-RECORDED_INTRO = ('<p><strong>Real, not sample data.</strong> On %s Scott read three public supplier pages, live and '
+RECORDED_INTRO = ('<p><strong>Real, not sample data.</strong> On %s Scout read three public supplier pages, live and '
                   'read-only, one bounded run per supplier. They are replayed here side by side from saved files: '
                   'opening this page fetches nothing, and prices and terms are as read that day, not current.</p>')
 RECORDED_DIR = ROOT / 'eval-results' / 'live-30oct'
@@ -351,12 +351,12 @@ def page(title, body, nonce, banner=None, script=''):
     return ''.join([
         '<!doctype html><html lang="en-GB"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
-        '<title>', esc(title), ' | Scott</title><style nonce="', nonce, '">', CSS, '</style></head><body>',
+        '<title>', esc(title), ' | Scout</title><style nonce="', nonce, '">', CSS, '</style></head><body>',
         ('<div class="banner%s" role="note">%s</div>'
          % (' recorded' if banner in (RECORDED_BANNER, m1_view.RECORDED_BANNER) else (' live' if banner.startswith(LIVE_BANNER_PREFIX) else ''),
             esc(banner)) if banner else ''),
 
-        '<header class="top"><div><strong>Scott</strong>',
+        '<header class="top"><div><strong>Scout</strong>',
         ''.join('<a href="%s">%s</a>' % item for item in NAV),
         '<span class="muted">Private local prototype</span></div></header>',
         '<main>', body, '</main>',
@@ -434,7 +434,7 @@ def usage_rows(caps, totals, run_calls=None):
 def live_overview(live):
     """What a live run is, and the live runs saved so far."""
     parts = ['<p><strong>Real public pages, read only when you confirm.</strong> Three kinds of evidence are kept '
-             'apart in Scott: the <em>sample-data demo</em> uses invented pages; the <em>recorded live runs</em> are '
+             'apart in Scout: the <em>sample-data demo</em> uses invented pages; the <em>recorded live runs</em> are '
              'the saved runs of %s; a <em>live run you start yourself</em> reads one approved supplier page now, '
              'uses model calls from a shared, capped budget, and is saved under '
              '<code>eval-results/live-&lt;date&gt;/</code>.</p>' % esc(RECORDED_DATE)]
@@ -467,8 +467,8 @@ def live_summary(live):
 
 def home_body(recorded_dir=None, live=None, results_root=None):
     return ''.join([
-        '<h1>Scott</h1>',
-        '<p class="lead">Scott reads a few approved supplier pages and reports only what it can quote. Every price '
+        '<h1>Scout</h1>',
+        '<p class="lead">Scout reads a few approved supplier pages and reports only what it can quote. Every price '
         'and delivery term comes with the sentence it was read from and the page it came from; anything it could not '
         'find stays marked as not found, and it never picks a cheapest supplier.</p>',
         '<p><a href="/try"><strong>Try it on sample data</strong></a> · <a href="/about">How it works</a></p>',
@@ -573,8 +573,8 @@ def try_body(prefill='', domain='auto'):
         return ''.join('<li><code>%s</code>: %s</li>' % (esc(f), esc(wf['fields'][f])) for f in wf['required'])
 
     return ''.join([
-        '<h1>Try Scott on sample data</h1>',
-        '<p class="lead">Pick what to compare. Scott turns your choices into one narrow question, plans it, and runs '
+        '<h1>Try Scout on sample data</h1>',
+        '<p class="lead">Pick what to compare. Scout turns your choices into one narrow question, plans it, and runs '
         'it on invented sample pages: no website is contacted and no model is called.</p>',
         picker_forms(),
         '<details class="own" id="own"', ' open' if prefill else '', '>',
@@ -591,7 +591,7 @@ def try_body(prefill='', domain='auto'):
         'is a cross-check: the planner decides from the question text, and a mismatch stops the run.</p>',
         '</form></div>',
         '<h3>Example questions</h3><ul>', ''.join(examples),
-        '<li><a href="/try?%s#ask" data-example="%s" data-domain="auto">See a question Scott refuses</a>: <q>%s</q>'
+        '<li><a href="/try?%s#ask" data-example="%s" data-domain="auto">See a question Scout refuses</a>: <q>%s</q>'
         '</li>' % (esc(urlencode({'q': REFUSED_EXAMPLE})), esc(REFUSED_EXAMPLE), esc(REFUSED_EXAMPLE)),
         '</ul></details>',
         '<h2>Supported entities</h2>',
@@ -606,7 +606,7 @@ def try_body(prefill='', domain='auto'):
         '<div class="card"><h3>API provider: token pricing</h3>', PROVIDER_NOTE_HTML,
         '<p>Exact model names the planner accepts:</p><ul>',
         provider_sites, '</ul><p>Required fields:</p><ul>', required(pw), '</ul></div></div>',
-        '<p><a href="/about">How Scott works, and what is and is not proven</a></p>',
+        '<p><a href="/about">How Scout works, and what is and is not proven</a></p>',
     ])
 
 
@@ -616,14 +616,14 @@ PROVIDER_NOTE_HTML = ('<p class="muted">API pricing is sample data only here: th
 
 def about_body():
     return """
-<h1>How Scott works</h1>
-<p class="lead">Scott is a private research prototype. It answers a narrow kind of question by following a fixed
+<h1>How Scout works</h1>
+<p class="lead">Scout is a private research prototype. It answers a narrow kind of question by following a fixed
 plan, quoting what it read, and leaving gaps visible. It does not buy anything, deploy anything or hold accounts.</p>
 
 <h2>What it is for</h2>
 <p>Comparing suppliers means reading several product and delivery pages and keeping track of which terms apply to
 what. A search engine leaves that reading to you; a chatbot tends to answer whether or not it read the facts.
-Scott sits in between: it reads only approved pages, keeps the exact sentence behind every value, and reports what
+Scout sits in between: it reads only approved pages, keeps the exact sentence behind every value, and reports what
 it could not find as not found. It is a bounded, checkable comparison, not a buying adviser.</p>
 
 <h2>How a run works</h2>
@@ -633,7 +633,7 @@ model calls. Anything outside the supported list stops here and asks for clarifi
 <li>A read-only browser opens the approved page and may read one more page on the same site: a delivery link it
 finds, or else the supplier's configured delivery page. If the page does not give the price for the pack, the
 store's own product data is read in code (no model call, and not counted as a page). That data states no currency,
-so Scott adds none.</li>
+so Scout adds none.</li>
 <li>A model is asked for each detail with the exact quote it came from. A value is accepted only if its quote is
 found word for word in the page text; anything else is rejected and recorded.</li>
 <li>Details are checked: missing parts stay missing, different values are both kept, and a delivery basis or order
@@ -680,7 +680,7 @@ different wording of the same fact is labelled as variation, not as a conflict.<
 <li>An order condition (such as a minimum order value) is accepted for a delivery charge only when it is quoted together
 with that charge; otherwise it is reported missing. On the captured text of one supplier page, this links the
 free-delivery threshold to the standard charge.</li>
-<li>When the same detail is quoted twice with different numbers (for example two delivery times), Scott keeps both,
+<li>When the same detail is quoted twice with different numbers (for example two delivery times), Scout keeps both,
 keeps the result marked for human review, and says that a person must judge whether they mean the same thing. It
 does not claim they agree or that they conflict.</li>
 </ul>
@@ -696,20 +696,20 @@ reports the basis as missing; it does not make extraction right.</li>
 <li>On the captured supplier page, some explicitly stated conditions (regional surcharges, the exception to free
 delivery) were not extracted in the 27 October live run.</li>
 <li>The clearer wording for order conditions has not been tried with a live model.</li>
-<li>Scott makes no cheapest-buy or best-model verdicts. This is deliberate: it reports evidence, not a winner.</li>
+<li>Scout makes no cheapest-buy or best-model verdicts. This is deliberate: it reports evidence, not a winner.</li>
 </ul>
 
 <h2>Recorded live runs</h2>
 
-<p>Scott has been run live and read-only, one bounded run per configured supplier page, extracting evidence with a
+<p>Scout has been run live and read-only, one bounded run per configured supplier page, extracting evidence with a
 quote and source for every accepted claim and keeping unknowns as unknowns.
 Recordings of such runs are unavailable in this copy: when saved result files are present, the <a href="/#recorded">comparison page</a> replays them side by
-side from files, together with the page text each run read, and opening them fetches nothing. Scott's own call caps
+side from files, together with the page text each run read, and opening them fetches nothing. Scout's own call caps
 cannot by themselves prove billing status.</p>
 <p>Still unproven: whether order conditions are extracted live; how complete the coverage of delivery conditions
 is; and live extraction from API pricing pages, which has not been tried with the current engine or from this
 interface (earlier v2/v3 provider runs were one known-row result plus partial or failed extractions). These are single runs, not evidence of
-reliability. Scott makes no cheapest-buy or best-model verdicts.</p>
+reliability. Scout makes no cheapest-buy or best-model verdicts.</p>
 
 <h2>Live runs you start yourself</h2>
 <p>This interface can start a live run of one approved supplier page, but only as a deliberate manual action by the
@@ -720,7 +720,7 @@ confirmation box. Each run reads real public pages and uses model calls from one
 cumulative and never reset by themselves: only a person replacing the ledger file with an empty one resets them, and a missing ledger refuses every run. A run that would pass
 them is refused before any call. Local caps cannot prove billing status. Results are saved under
 <code>eval-results/live-&lt;date&gt;/</code>, with their own banner, and are never mixed with the sample demo or the
-recorded runs. A single live run is not evidence of reliability, and Scott makes no cheapest-buy or best-model
+recorded runs. A single live run is not evidence of reliability, and Scout makes no cheapest-buy or best-model
 verdicts.</p>
 <p>Apart from a live run you start and confirm yourself, this interface makes no network calls: recorded runs are
 replayed from saved files.</p>
@@ -732,10 +732,10 @@ replayed from saved files.</p>
 source.</dd>
 <dt>Technical details</dt><dd>The plan, limits, the engine's own report, gaps, trace and the saved result, folded
 away on each result page.</dd>
-<dt>Unknown</dt><dd>A detail Scott did not find. It stays unknown; nothing is guessed.</dd>
+<dt>Unknown</dt><dd>A detail Scout did not find. It stays unknown; nothing is guessed.</dd>
 <dt>Conflict</dt><dd>Two different amounts for the same thing. Both are kept; no winner is chosen.</dd>
 <dt>Variation</dt><dd>The same detail quoted with different wording or coverage. Both are kept and labelled. If the
-numbers differ, a person must judge whether they mean the same thing; Scott does not decide either way.</dd>
+numbers differ, a person must judge whether they mean the same thing; Scout does not decide either way.</dd>
 
 <dt>Trace</dt><dd>Every step the run took, in order.</dd>
 <dt>Needs clarification</dt><dd>The question was outside what the planner supports, so nothing ran.</dd>
@@ -943,8 +943,8 @@ def page_texts_html(r):
                           % (esc(row.get('site')), esc(item.get('source_url')), len(text), esc(text)))
 
     if not blocks:
-        return ('<h2>Page text Scott read</h2><p class="muted">This recorded result holds no saved page text.</p>')
-    return ('<h2>Page text Scott read</h2><p class="muted">Saved with the run, shown unchanged. The model was sent at '
+        return ('<h2>Page text Scout read</h2><p class="muted">This recorded result holds no saved page text.</p>')
+    return ('<h2>Page text Scout read</h2><p class="muted">Saved with the run, shown unchanged. The model was sent at '
             'most the first %s characters of each text, and every accepted quote had to appear verbatim in the '
             'page text.</p>' % format(PROMPT_TEXT_LIMIT, ',') + ''.join(blocks))
 
@@ -1231,7 +1231,7 @@ def _cmp_price_cell(field, row=None):
         how += ['<p>%s</p>' % esc(n) for n in store_data_notes(row)]
         if 'store_data' not in row and any(urlparse(c.get('source_url', '')).path.endswith(('.js', '.json'))
                                            for claims in facts.values() for c in claims or [] if isinstance(c, dict)):
-            how.append("<p>Some quotes come from the store's product data file. In this run Scott's own formatting "
+            how.append("<p>Some quotes come from the store's product data file. In this run Scout's own formatting "
                        "added the £ to those lines; the data itself states no currency (fixed 2 November 2026).</p>")
     how_html = '<details class="cmp-rev"><summary>How this was checked</summary>%s</details>' % ''.join(how)
     parts.append(offer_evidence(field))  # supporting evidence first, then quotes, then how it was checked
@@ -1355,10 +1355,10 @@ def _cmp_cell(field_key, field, row=None):
     notes = [n[0].upper() + n[1:] + '.' for n in plain_status['notes']]
     if field_key == 'product_price' and row:
         notes += store_data_notes(row)
-    # Runs saved before 2 November formatted store data with a £ of Scott's own; the data states no currency.
+    # Runs saved before 2 November formatted store data with a £ of Scout's own; the data states no currency.
     if row is not None and 'store_data' not in row and any(
             urlparse(url).path.endswith(('.js', '.json')) for _, _, ev in groups.values() for _, url in ev):
-        notes.append("Some quotes come from the store's product data file. In this run Scott's own formatting "
+        notes.append("Some quotes come from the store's product data file. In this run Scout's own formatting "
                      "added the £ to those lines; the data itself states no currency (fixed 2 November 2026).")
     if notes:
         parts.append('<details class="cmp-rev"><summary>Review notes (%d)</summary>' % len(notes)
@@ -1519,10 +1519,10 @@ def scorecard_reason(cell):
     if reason == scorecard.READ_NOT_EXTRACTED:
         return 'Its page was read, but nothing was quoted for it.'
     if reason == 'quoted_but_unchecked':
-        return 'Scott quoted this, but the reference has no checked value; a person should check it.'
+        return 'Scout quoted this, but the reference has no checked value; a person should check it.'
     if reason.startswith('matched_readings:'):
         readings = [component_label(n) for n in reason.split(':', 1)[1].split(',') if n]
-        return ('The reference itself holds conflicting readings. Scott quoted the %s reading.'
+        return ('The reference itself holds conflicting readings. Scout quoted the %s reading.'
                 % ' and '.join(readings) if readings else 'The reference itself holds conflicting readings.')
     return ''
 
@@ -1558,7 +1558,7 @@ def scorecard_body(data):
         ('<p>The reference file (<code>%s</code>) says of itself: <q>%s</q> It is a reference record, not '
          'independent human verification.</p>' % (esc(ref.get('path')), esc(first))) if first else '',
         '<p>Parts are the strict checklist in <code>%s</code>. Some parts, such as regional surcharges, are not in '
-        'what Scott is asked to extract yet, so they cannot be found.</p></div>' % esc(data.get('rubric')),
+        'what Scout is asked to extract yet, so they cannot be found.</p></div>' % esc(data.get('rubric')),
     ]
     if changed:
         parts.append('<p>This scorecard no longer matches the files it was built from:</p><ul class="gaps">'
@@ -1584,28 +1584,28 @@ def scorecard_body(data):
                 % (OUTCOME_CLASS.get(outcome, 'unrec'), esc(outcome)),
                 '<td data-label="Reference">', reference, '<br><span class="src">source: <code>',
                 esc(cell.get('reference_source')), '</code></span></td>',
-                '<td data-label="Scott quoted">', esc(' / '.join(quoted)) if quoted else
+                '<td data-label="Scout quoted">', esc(' / '.join(quoted)) if quoted else
                 '<span class="muted">Nothing</span>', '</td>',
                 '<td data-label="Notes">', '<br>'.join(esc(n) for n in notes), '</td></tr>']))
         parts += [
             '<h2>%s, %s</h2>' % (esc(run.get('label')), esc(run.get('read_on'))),
             '<p class="coverage">', esc(totals_text(run.get('totals') or {})), '.</p>',
             '<div class="scroll"><table class="cmp"><thead><tr><th>Supplier</th><th>Detail</th><th>Outcome</th>'
-            '<th>Reference</th><th>Scott quoted</th><th>Notes</th></tr></thead><tbody>', ''.join(rows),
+            '<th>Reference</th><th>Scout quoted</th><th>Notes</th></tr></thead><tbody>', ''.join(rows),
             '</tbody></table></div>',
             '<p>Open the run: ', scorecard_run_links(run), '</p>',
         ]
     parts += [
         '<h2>How each cell is scored</h2><dl>',
-        '<dt>Agrees</dt><dd>Every part of the checklist appears in what Scott quoted.</dd>',
+        '<dt>Agrees</dt><dd>Every part of the checklist appears in what Scout quoted.</dd>',
         '<dt>Partly agrees</dt><dd>The amount (or, for wording-only details, some part) appears; other parts are '
         'missing.</dd>',
-        '<dt>Disagrees</dt><dd>Scott quoted something, but not the reference amount.</dd>',
-        '<dt>Missed</dt><dd>Scott quoted nothing for this detail. The note says whether the page holding it was '
+        '<dt>Disagrees</dt><dd>Scout quoted something, but not the reference amount.</dd>',
+        '<dt>Missed</dt><dd>Scout quoted nothing for this detail. The note says whether the page holding it was '
         'read.</dd>',
         '<dt>Reference unresolved</dt><dd>The reference itself holds conflicting readings; the note says which one '
-        'Scott quoted.</dd>',
-        '<dt>Not in the reference</dt><dd>The reference has no checked value. Anything Scott quoted is left for a '
+        'Scout quoted.</dd>',
+        '<dt>Not in the reference</dt><dd>The reference has no checked value. Anything Scout quoted is left for a '
         'person to check.</dd></dl>',
         '<p class="muted">', esc(data.get('not_scored', '')), '</p>',
     ]
@@ -1619,7 +1619,7 @@ def replay_readable(r, read_on):
     """Rebuild a saved run's comparison from its saved rows, dated when its pages were read.
     The saved file is never changed. Returns None when the rows cannot be rendered."""
     try:
-        return render_comparison(r['rows'], 'Scott planned research', as_of=read_on or None)
+        return render_comparison(r['rows'], 'Scout planned research', as_of=read_on or None)
     except (KeyError, TypeError, AttributeError):
         return None
 
@@ -1677,7 +1677,7 @@ def live_confirm_body(live):
                     'without the cap. Raising the per-run cap is an owner decision.' % (esc(cap), esc(planned)))
     return ''.join([
         '<h2>Start a live run</h2>',
-        '<p class="lead">A live run is a deliberate manual action. Scott opens one approved public supplier page in a '
+        '<p class="lead">A live run is a deliberate manual action. Scout opens one approved public supplier page in a '
         'read-only browser, may read at most one more page on the same site (a delivery link it finds, or the '
         "supplier's configured delivery page) and, if the price is missing, the store's product data in code, "
         'sends the page text to the model, '
@@ -1695,7 +1695,7 @@ def live_confirm_body(live):
         '<form method="post" action="', LIVE_RUN_PATH, '"><h2>Page to read</h2>',
         '<p>Only the approved supplier pages configured in <code>scout/workflows/supplier.py</code> can be read.</p>',
         '<ul>', ''.join(choices), '</ul>',
-        '<p><label><input type="checkbox" name="confirm" value="yes" required> I am starting a live run. Scott will '
+        '<p><label><input type="checkbox" name="confirm" value="yes" required> I am starting a live run. Scout will '
         'read the real public page selected above, capped at %s model calls for this run from the shared budget; '
         'the engine could use up to %s model calls without the cap.</label></p>' % (esc(cap), esc(planned)),
         '<p><button type="submit"%s>Start live run</button></p>' % (' disabled' if problems else ''),
@@ -1769,7 +1769,7 @@ class Handler(BaseHTTPRequestHandler):
         self._send(status, page(title, body, nonce, banner=banner, script=script), nonce=nonce)
 
     def _not_found(self):
-        self._page(404, 'Not found', '<h1>Not found</h1><p><a href="/">Back to Scott</a></p>')
+        self._page(404, 'Not found', '<h1>Not found</h1><p><a href="/">Back to Scout</a></p>')
 
     def _host_ok(self):
         port = self.server.server_address[1]
@@ -1975,12 +1975,12 @@ def resolve_output_dir(arg):
 
 
 def main(argv=None):
-    p = argparse.ArgumentParser(description='Private local web UI for the Scott sample-data demo.')
+    p = argparse.ArgumentParser(description='Private local web UI for the Scout sample-data demo.')
     p.add_argument('--port', type=int, default=8017)
     p.add_argument('--output-dir', help='optional folder under the current directory for per-run files')
     a = p.parse_args(argv)
     server = make_server(a.port, resolve_output_dir(a.output_dir), live=default_live_config())
-    print('Scott sample-data UI on http://127.0.0.1:%d (Ctrl+C to stop)' % server.server_address[1], flush=True)
+    print('Scout sample-data UI on http://127.0.0.1:%d (Ctrl+C to stop)' % server.server_address[1], flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
