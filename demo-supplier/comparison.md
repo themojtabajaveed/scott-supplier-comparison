@@ -1,6 +1,6 @@
 DEMO FIXTURES ONLY, not live facts.
 
-# Scott planned research
+# Scout planned research
 
 Sample data invented for this demo, not evidence read from any website. Literal evidence is not a semantic proof or exhaustive extraction. No cheapest/model-quality verdict.
 
