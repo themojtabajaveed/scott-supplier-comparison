@@ -268,7 +268,7 @@ class ScoutUITest(unittest.TestCase):
         # 'two' and '2' are one number: wording varies, not numbers; Shipton's pack sizes do differ in number.
         self.assertIn('Partly found - wording varies', body)
         self.assertIn('Needs review - numbers differ', body)  # offer-v1 word for Shipton's price cell
-        # The 30 October store-data lines carry a £ that Scott added; the page says so.
+        # The 30 October store-data lines carry a £ that Scout added; the page says so.
         self.assertIn('the data itself states no currency', body)
 
     def test_home_links_to_comparison(self):
