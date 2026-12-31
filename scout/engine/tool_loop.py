@@ -139,4 +139,4 @@ def execute_plan(plan,browser,llm,as_of=None,sample=False):
        'store_data':{'files':data_files,'packs':store_notes}}
   rows.append(row);event('report','Bounded result with unknowns and required review',site=site['name'],stop_reason=reason)
   if reason in ['tool_budget','generation_budget','provider_budget_stop']:break
- return {'state':'bounded_result_review_required','question':plan.question,'plan':plan.to_dict(),'rows':rows,'trace':trace,'tool_steps':tools,'generation_calls':calls,'readable':render_comparison(rows,'Scott planned research',as_of=as_of,sample=sample)}
+ return {'state':'bounded_result_review_required','question':plan.question,'plan':plan.to_dict(),'rows':rows,'trace':trace,'tool_steps':tools,'generation_calls':calls,'readable':render_comparison(rows,'Scout planned research',as_of=as_of,sample=sample)}
