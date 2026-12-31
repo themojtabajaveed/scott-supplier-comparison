@@ -32,10 +32,10 @@ STEM_RE = re.compile(r'([a-z_]+)-(\d{8}T\d{6}Z)')
 MONTHS = ('January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
           'November', 'December')
 
-PROVENANCE = """# Live runs started from the local Scott UI
+PROVENANCE = """# Live runs started from the local Scout UI
 
 Each *-result.json file in this folder is one live, read-only run that a person started by hand from the
-private local UI (scripts/scout_ui.py) on {date} (UTC). Scott read one approved public supplier page from
+private local UI (scripts/scout_ui.py) on {date} (UTC). Scout read one approved public supplier page from
 scout/workflows/supplier.py, sent page text to the model, and saved the bounded result here unchanged.
 
 - Real public pages, as read at the time in each file name: not current prices, not sample data, and not
@@ -43,7 +43,7 @@ scout/workflows/supplier.py, sent page text to the model, and saved the bounded 
 - Model usage is counted in eval-results/{ledger}. The caps are cumulative across every live run and only
   a person replacing that file with an empty one resets them; a missing file refuses every run. Local caps cannot prove billing status.
 - No API key is stored in these files.
-- A single run is not evidence of reliability. Scott makes no cheapest-buy or best-model verdicts.
+- A single run is not evidence of reliability. Scout makes no cheapest-buy or best-model verdicts.
 
 Runs:
 """
