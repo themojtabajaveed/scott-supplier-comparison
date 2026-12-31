@@ -169,7 +169,7 @@ def make_recording(site):
         for field in row['atomic_fields'].values():
             field.pop('offer', None)
         # LEGACY FORMAT (runs saved before 2 November 2026): no store_data record, and store-data lines carried a
-        # £ added by Scott's own formatting. Keeps the UI's legacy note ("the data itself states no currency") covered.
+        # £ added by Scout's own formatting. Keeps the UI's legacy note ("the data itself states no currency") covered.
         if row.pop('store_data', None) is not None:
             import re as _re
             pound = lambda t: _re.sub(r'\| (\d+\.\d\d) \|', r'| £\1 |', t)  # noqa: E731
