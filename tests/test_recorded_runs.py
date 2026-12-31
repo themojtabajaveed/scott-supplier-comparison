@@ -164,7 +164,7 @@ class RecordedPlayback(Guarded):
             self.assertIn('£17.45', body)
 
             # The page text, behind a disclosure, exactly as saved in the file.
-            self.assertIn('<h2>Page text Scott read</h2>', body)
+            self.assertIn('<h2>Page text Scout read</h2>', body)
             self.assertIn('<details><summary>' + site, body)
             self.assertIn(marker(site), body)
             self.assertIn('snapshot, 30 October 2026.', body)  # rebuilt from the saved rows, dated when read
