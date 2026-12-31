@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BidDue: tender triage on 75 real UK notices</title>
-<meta name="description" content="BidDue scores UK public tender notices against an example firm's written rules and shows the rule and reason behind each score, quoting the notice where wording matters.">
+<title>Scout: delivered-cost comparison of one fixed order</title>
+<meta name="description" content="Scout compares the delivered cost of one fixed order across suppliers and refuses to rank when the evidence does not support it.">
 <style>
 /* Shared look for the project pages. Mirrors the palette and type of themojtabajaveed.netlify.app */
 :root{
@@ -93,6 +93,13 @@ footer p{font-size:14px;margin:0 0 8px}
   table.data td.tier{margin-bottom:6px}
 }
 
+.scenario{padding:34px 0;border-top:1px solid var(--line)}
+.scenario:first-of-type{border-top:0;padding-top:8px}
+.scenario h3{font-family:var(--serif);font-size:24px;letter-spacing:-.02em;margin:4px 0 12px}
+.scenario .eyebrow{margin-bottom:6px}
+.claim{font-size:17px;color:var(--ink);max-width:720px;margin:0 0 6px}
+.scenario table.data{margin-top:14px}
+.scenario td.why{font-size:13px}
 </style>
 </head>
 <body>
@@ -100,182 +107,106 @@ footer p{font-size:14px;margin:0 0 8px}
   <a class="wordmark" href="https://themojtabajaveed.netlify.app/">Mojtaba Javeed Siddiqui</a>
   <div class="navlinks">
     <a href="https://themojtabajaveed.netlify.app/#projects">All projects</a>
-    <a href="https://github.com/themojtabajaveed/biddue-tender-triage">Source</a>
+    <a href="https://github.com/themojtabajaveed/scott-supplier-comparison">Source</a>
   </div>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <span class="eyebrow">BidDue &middot; tender triage</span>
-  <h1>Five tenders worth a look, out of 75.</h1>
-  <p class="lede">A UK small firm gets dozens of public tender notices a day. BidDue scores every notice against the
-  written rules of one example firm (not a real client), puts it in a tier, and shows the rule and the reason behind
-  every point, quoting the notice text where the rule is about wording, so the owner can decide bid or no bid in
-  minutes instead of reading all of them.</p>
+  <span class="eyebrow">Scout &middot; supplier comparison</span>
+  <h1>The cheaper price is not the cheaper order.</h1>
+  <p class="lede">Scout compares the delivered cost of one fixed order across suppliers, line by line: product price,
+  delivery rule, VAT basis, minimum order. When the evidence cannot support a ranking it says so instead of guessing.</p>
   <div class="stat">
-    <span class="big">5 of 75</span>
-    <span class="what">notices cleared the bid tiers in this run: 1 at T1 (90 and over), 4 at T2 (70 to 89).
-    The other 70 scored below 70.</span>
+    <span class="big">&pound;64.00</span>
+    <span class="what">delivered for 4 &times; 16&nbsp;kg to England mainland, against &pound;67.95 at the supplier whose
+    product price is &pound;2 lower. The delivery charge decides it, not the list price.</span>
   </div>
   <div class="actions">
-    <a class="btn" href="digest-2026-10-14-1000.html">Open the full digest</a>
-    <a class="textlink" href="https://github.com/themojtabajaveed/biddue-tender-triage">Read the code</a>
+    <a class="btn" href="#scenarios">See the five scenarios</a>
+    <a class="textlink" href="https://github.com/themojtabajaveed/scott-supplier-comparison">Read the code</a>
   </div>
 </div></header>
 
-<section class="section"><div class="wrap">
-  <h2>Every notice that reached a bid tier</h2>
-  <p class="intro">Run of 14 October 2026, 10:00 BST, over 75 new notices from the two days before. Each row is
-  the score, the buyer, the value and the deadline, with the heaviest rule that fired. Open the digest for the full
-  scoring of every notice, including the 70 that did not pass.</p>
-  <table class="data">
-    <colgroup><col style="width:11%"><col style="width:31%"><col style="width:17%"><col style="width:15%"><col style="width:26%"></colgroup>
-    <thead><tr><th>Tier</th><th>Notice</th><th>Value</th><th>Deadline</th><th>Heaviest rule that fired</th></tr></thead>
-    <tbody>
-        <tr>
-          <td class="tier" data-label="Tier"><span class="badge t1">T1</span> <span class="sub">90 of 100</span></td>
-          <td class="notice" data-label="Notice"><a href="https://www.find-tender.service.gov.uk/Notice/096730-2026">Fire Risk Assessments - Domestic</a><br><span class="sub">West Lancashire Borough Council</span></td>
-          <td class="value" data-label="Value">£340,000 excluding VAT</td>
-          <td data-label="Deadline">Fri 13 Nov 2026 16:00 GMT</td>
-          <td class="why" data-label="Top rule that fired">+40 Core work: engineering, inspection or survey services (CPV 710, 712, 713)</td>
-        </tr>
-        <tr>
-          <td class="tier" data-label="Tier"><span class="badge ">T2</span> <span class="sub">90 of 100</span></td>
-          <td class="notice" data-label="Notice"><a href="https://www.find-tender.service.gov.uk/Notice/096721-2026">The Friary Multi-Storey Car Park Refurbishment</a><br><span class="sub">Lichfield District Council</span></td>
-          <td class="value" data-label="Value">£650,000 excluding VAT</td>
-          <td data-label="Deadline">Tue 10 Nov 2026 12:00 GMT</td>
-          <td class="why" data-label="Top rule that fired">+40 Core work: engineering, inspection or survey services (CPV 710, 712, 713)<br><span class="sub">held at T2 by the cap: Construction works led by a main contractor, not our services</span></td>
-        </tr>
-        <tr>
-          <td class="tier" data-label="Tier"><span class="badge ">T2</span> <span class="sub">80 of 100</span></td>
-          <td class="notice" data-label="Notice"><a href="https://www.find-tender.service.gov.uk/Notice/096623-2026">Service, Maintenance and Repair of Fire Alarm Systems and Fire Fighting Systems</a><br><span class="sub">London Borough of Hillingdon</span></td>
-          <td class="value" data-label="Value">£3,780,000 including VAT</td>
-          <td data-label="Deadline">Mon 09 Nov 2026 13:00 GMT</td>
-          <td class="why" data-label="Top rule that fired">+30 Building services maintenance: fire alarms, HVAC, installations (CPV 5041, 507)</td>
-        </tr>
-        <tr>
-          <td class="tier" data-label="Tier"><span class="badge ">T2</span> <span class="sub">75 of 100</span></td>
-          <td class="notice" data-label="Notice"><a href="https://www.find-tender.service.gov.uk/Notice/096691-2026">RIBA Stage 1 Feasibility Study for William Aston Hall, Wrexham University</a><br><span class="sub">Wrexham University</span></td>
-          <td class="value" data-label="Value">£100,000 excluding VAT</td>
-          <td data-label="Deadline">Tue 27 Oct 2026 12:00 GMT</td>
-          <td class="why" data-label="Top rule that fired">+40 Core work: engineering, inspection or survey services (CPV 710, 712, 713)</td>
-        </tr>
-        <tr>
-          <td class="tier" data-label="Tier"><span class="badge ">T2</span> <span class="sub">75 of 100</span></td>
-          <td class="notice" data-label="Notice"><a href="https://www.find-tender.service.gov.uk/Notice/096602-2026">7926/27 Medical Gas Pipeline Authorising Engineer</a><br><span class="sub">Guy&#x27;s and St Thomas&#x27; NHS Foundation Trust</span></td>
-          <td class="value" data-label="Value">£140,000 excluding VAT</td>
-          <td data-label="Deadline">Mon 09 Nov 2026 17:00 GMT</td>
-          <td class="why" data-label="Top rule that fired">+40 Core work: engineering, inspection or survey services (CPV 710, 712, 713)</td>
-        </tr>
-    </tbody>
-  </table>
-  <figure class="quote">
-    <p class="qlabel">Quoted from the notice that scored 90: Fire Risk Assessments - Domestic, notice 096730-2026</p>
-    <blockquote>&ldquo;The Council are looking for a suppler to conduct Fire Risk Assessments for our Domestic housing stock.&rdquo;</blockquote>
-    <figcaption>The sentence the scope rule matched, taken from the recorded Find a Tender page in the repository.</figcaption>
-  </figure>
+<section class="section" id="scenarios"><div class="wrap">
+  <h2>Five fixed scenarios, scored end to end</h2>
+  <p class="intro">Each scenario is one order answered against invented suppliers. 3 of the five produce a
+  ranking; the rest refuse, exclude or abstain, and say why. These are the demo app's own outputs, captured from the
+  local server.</p>
+    <article class="scenario" id="s1">
+      <span class="eyebrow">S1 &middot; Order answered: 4 × 16kg to England mainland</span>
+      <h3>Ranking with known, consistent VAT: delivery decides the winner</h3>
+      <p class="claim">Lowest delivered among the 2 suppliers with verified prices: Demo Mill A (invented) £64.00. Demo Mill B (invented) has the lower product price (£62.00) but costs more delivered (£67.95).</p>
+      <table class="data"><thead><tr><th>Supplier (invented)</th><th>Delivered</th><th>Status</th></tr></thead>
+      <tbody><tr><td class="notice">Demo Mill A (invented)</td><td class="value">£64.00 delivered, inc VAT</td><td class="why">Eligible</td></tr>
+<tr><td class="notice">Demo Mill B (invented)</td><td class="value">£67.95 delivered, inc VAT</td><td class="why">Eligible</td></tr></tbody></table>
+    </article>
+    <article class="scenario" id="s2">
+      <span class="eyebrow">S2 &middot; Order answered: 4 × 16kg to England mainland</span>
+      <h3>Mixed VAT basis with an explicitly quoted rate: normalised, then ranked</h3>
+      <p class="claim">Lowest delivered among the 2 suppliers with verified prices: Demo Mill F (invented) £67.20 inc VAT (Demo Mill E (invented) £69.00 inc VAT). Compared VAT-inclusive: Demo Mill F (invented) £56.00 ex VAT is £67.20 inc VAT at the quoted 20% (<q>SYNTHETIC: all prices exclude VAT at 20%</q>).</p>
+      <table class="data"><thead><tr><th>Supplier (invented)</th><th>Delivered</th><th>Status</th></tr></thead>
+      <tbody><tr><td class="notice">Demo Mill E (invented)</td><td class="value">£69.00 delivered, inc VAT</td><td class="why">Eligible</td></tr>
+<tr><td class="notice">Demo Mill F (invented)</td><td class="value">£67.20 delivered, inc VAT</td><td class="why">Eligible</td></tr></tbody></table>
+    </article>
+    <article class="scenario" id="s3">
+      <span class="eyebrow">S3 &middot; Order answered: 4 × 16kg to England mainland</span>
+      <h3>Pack written two equivalent ways: ranked</h3>
+      <p class="claim">Lowest delivered among the 2 suppliers with verified prices: Demo Mill G (invented) £69.85. Next: Demo Mill H (invented) £71.50 (£1.65 more). Prices read 25 Nov 2026; delivery quotes undated.</p>
+      <table class="data"><thead><tr><th>Supplier (invented)</th><th>Delivered</th><th>Status</th></tr></thead>
+      <tbody><tr><td class="notice">Demo Mill G (invented)</td><td class="value">£69.85 delivered, inc VAT</td><td class="why">Eligible</td></tr>
+<tr><td class="notice">Demo Mill H (invented)</td><td class="value">£71.50 delivered, inc VAT</td><td class="why">Eligible</td></tr></tbody></table>
+    </article>
+    <article class="scenario" id="s4">
+      <span class="eyebrow">S4 &middot; Order answered: 4 × 16kg to England mainland</span>
+      <h3>Conflicting and excluded mills beside one verified mill: no ranking</h3>
+      <p class="claim">Only one supplier could be verified, so there is no ranking: Demo Mill A (invented) £64.00 delivered. Demo Mill C (invented) could not be verified: its page shows conflicting prices. Demo Mill D (invented) excluded: minimum order value £100 not met.</p>
+      <table class="data"><thead><tr><th>Supplier (invented)</th><th>Delivered</th><th>Status</th></tr></thead>
+      <tbody><tr><td class="notice">Demo Mill A (invented)</td><td class="value">£64.00 delivered, inc VAT</td><td class="why">Eligible</td></tr>
+<tr><td class="notice">Demo Mill C (invented)</td><td class="value">Not verified</td><td class="why"></td></tr>
+<tr><td class="notice">Demo Mill D (invented)</td><td class="value">Excluded</td><td class="why"></td></tr></tbody></table>
+    </article>
+    <article class="scenario" id="s5">
+      <span class="eyebrow">S5 &middot; Order answered: 4 × 16kg to England mainland</span>
+      <h3>NEGATIVE: VAT basis unknown on both verified mills: ranking refused</h3>
+      <p class="claim">No ranking: the VAT basis is not confirmed for every price and charge, so the 2 quoted totals are not compared. Each card shows its total and reason.</p>
+      <table class="data"><thead><tr><th>Supplier (invented)</th><th>Delivered</th><th>Status</th></tr></thead>
+      <tbody><tr><td class="notice">Demo Mill P (invented)</td><td class="value">Quoted total £64.00, VAT not confirmed</td><td class="why">Eligible</td></tr>
+<tr><td class="notice">Demo Mill Q (invented)</td><td class="value">Quoted total £67.95, VAT not confirmed</td><td class="why">Eligible</td></tr></tbody></table>
+    </article>
 </div></section>
 
 <section class="proof"><div class="wrap">
   <h2>How this page was made</h2>
-  <p class="intro">Every number above comes from one run of the repository's own code on a fresh clone. The digest is
-  the file that run wrote, published unmodified.</p>
-  <pre>git clone https://github.com/themojtabajaveed/biddue-tender-triage
-cd biddue-tender-triage
-uv venv --python 3.12 .venv
-uv pip install -e ".[dev]"
-scripts/quickstart.sh          # offline: recorded notices, example rules, invented picks</pre>
+  <p class="intro">The repository's demo UI was run locally on its own invented data, and each scenario page was
+  captured from it. The numbers above are the ones the app printed.</p>
+  <pre>git clone https://github.com/themojtabajaveed/scott-supplier-comparison
+cd scott-supplier-comparison
+python3 -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+python3 -S scripts/scout_ui_demo.py --port 8017      # explicit demo mode, offline
+curl http://127.0.0.1:8017/m1?s=s1                   # and s2, s3, s4, s5</pre>
   <details>
-    <summary>Terminal output of that run</summary>
-    <pre>== 1. Intake: recorded Find a Tender pages, read from disk (no network)
-[uk_fts] ok: fetched 86, new 75, updated 0, unchanged 7, duplicates 0, conflicts 0, raw-only 4, rejected 0, documents 0, requests 4
-
-== 2. Tiers from the example rules (T1 90+, T2 70-89, T3 below 70)
-T1   90  uk_fts:ocds-h6vhtk-077bad  Fire Risk Assessments - Domestic
-T2   90  uk_fts:ocds-h6vhtk-0786ea  The Friary Multi-Storey Car Park Refurbishment [capped: construction_works]
-T2   80  uk_fts:ocds-h6vhtk-06f8e3  Service, Maintenance and Repair of Fire Alarm Systems and Fire Fighting Systems
-T2   75  uk_fts:ocds-h6vhtk-0786ae  7926/27 Medical Gas Pipeline Authorising Engineer
-T2   75  uk_fts:ocds-h6vhtk-0786d9  RIBA Stage 1 Feasibility Study for William Aston Hall, Wrexham University
-   ... and 70 at T3. Every rule, per notice: out/quickstart/scores-explained.txt
-
-== 3. Digest and same-day T1 alerts (files only)
-digest written: out/quickstart/digest-2026-10-14-1000.txt (and .html). Dry run: written to a file only. Nothing was emailed or posted.
-1 alert(s) written
-  out/quickstart/alert-T1-ocds-h6vhtk-077bad-v1.txt
-Dry run: written to a file only. Nothing was emailed or posted.
-
-== 4. Key past picks by notice number, link or OCID
-22 of 24 resolved; labels written to out/quickstart/labels.csv (unresolved picks are commented out)
-# UNRESOLVED no_tender_notice: 096779-2026,no_bid,holdout,,a direct award notice: nothing to bid on
-# UNRESOLVED tender_not_stored: 096769-2026,bid,tune,,an award notice whose tender is not in the sample
-
-== 5. Replay on past notices (each notice scored 3 times)
-========================================================================
- BidDue replay on past notices: SAMPLE DATA, INVENTED PICKS
-========================================================================
- Rules: Example UK building services SME (synthetic buyer) v4
-   (217838620075)
- Mapping: T1, T2 = bid, others = no_bid (fixed before the run)
- Data: 86 recorded Find a Tender releases, 13-14 Oct 2026
- Labels: 22 items scored (11 tune, 11 held out); 0 with no stored notice
-------------------------------------------------------------------------
- What happened
-   3 of 22 notices stopped by a hard rule (no AI call)
-   0 held back from the AI: instruction-like wording in the notice
-   AI not used: rules only
-   AI rule results: 0 hit, 0 miss, 0 unsupported, 6 skipped, 38 unknown
-------------------------------------------------------------------------
- Headline: held-out items
-   Agreement with past picks   9/11 = 82%
-   95% range                   52% to 95%
-   Skip everything (no_bid)    64%
-   Always saying &#x27;no_bid&#x27;      64%
-   Cohen&#x27;s kappa               0.56
-   Buyer bid:    rules bid 2, rules no_bid 2
-   Buyer no_bid: rules bid 0, rules no_bid 7
-   (tuning items, expect better: 9/11 = 82%)
-------------------------------------------------------------------------
- Same verdict across 3 runs
-   Same tier in all 3          22/22 items
-   Same AI answer every time   0/0 notice-question pairs
-------------------------------------------------------------------------
- Reading it
-   - Small sample: 11 items. One item moves agreement by 9 points; the
-     95% range above is the honest figure.
-   - A replay on past notices: agreement with past human picks, nothing
-     more.
-   - Invented picks and sample notices: it shows the method, not
-     results.
-========================================================================
-
-Files written to out/quickstart:
-alert-T1-ocds-h6vhtk-077bad-v1.txt
-digest-2026-10-14-1000.html
-digest-2026-10-14-1000.txt
-labels.csv
-lookup.txt
-replay-summary.txt
-replay.md
-sample.db
-scores-explained.txt
-scores.txt
-</pre>
+    <summary>What each scenario was asked</summary>
+    <pre>S1: Order answered: 4 × 16kg to England mainland
+S2: Order answered: 4 × 16kg to England mainland
+S3: Order answered: 4 × 16kg to England mainland
+S4: Order answered: 4 × 16kg to England mainland
+S5: Order answered: 4 × 16kg to England mainland</pre>
   </details>
   <div class="callout">
-    <p><strong>What is real here.</strong> The notices are real Find a Tender releases recorded for 13 and 14 October
-    2026 (86 recorded, 75 new to this run, Open Government Licence v3.0). The buying firm, its rules and the 24 past bid / no-bid picks are
-    invented, so the replay numbers in the terminal output show the method, not accuracy. Nothing is emailed or posted:
-    the digest and the alert are files. This is a working prototype with no customer results.</p>
+    <p><strong>Synthetic: invented mills, not supplier facts.</strong> The prices are invented demo data on reserved
+    <code>.example</code> addresses; the comparison logic, the eligibility rules and the tie-breaking are the real work.
+    There are no live supplier calls and no real prices on this page. Scout is an MVP prototype for fixed example
+    orders, and it fails closed rather than guess.</p>
   </div>
   <div class="actions">
-    <a class="btn" href="digest-2026-10-14-1000.html">Open the full digest</a>
-    <a class="textlink" href="https://github.com/themojtabajaveed/biddue-tender-triage">Source on GitHub</a>
+    <a class="textlink" href="https://github.com/themojtabajaveed/scott-supplier-comparison">Source on GitHub</a>
   </div>
 </div></section>
 
 <footer><div class="wrap">
-  <p>BidDue is a working prototype: tender alerts and bid / no-bid triage for UK public tenders, MIT licensed.
-  Built with AI coding assistance, every change tested.</p>
-  <p>This page is static output from one run, not a running service.
+  <p>Scout is an MVP prototype: delivered-cost comparison for fixed example orders, MIT licensed, 505 offline tests
+  passing. Built with AI coding assistance.</p>
+  <p>This page is a static capture of local output, not a running service.
   <a href="https://themojtabajaveed.netlify.app/">More work</a>.</p>
 </div></footer>
 </body>
