@@ -1,6 +1,6 @@
-# Start here: Scott (MVP prototype)
+# Start here: Scout (MVP prototype)
 
-Scott compares the **delivered cost of one fixed order** across suppliers. It **refuses to rank** when the evidence
+Scout compares the **delivered cost of one fixed order** across suppliers. It **refuses to rank** when the evidence
 does not support a ranking. Every demo here uses **invented suppliers** on reserved `.example` addresses, with no live
 prices.
 

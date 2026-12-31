@@ -1,4 +1,4 @@
-# Storyboard: Scott M1 guided walkthrough (about 106 seconds)
+# Storyboard: Scout M1 guided walkthrough (about 106 seconds)
 
 **What it is:** a guided walkthrough recorded offline on 25 November 2026 from `python3 -S scripts/scout_ui_demo.py`
 (page `/m1`), the documented demo entry point.
@@ -27,7 +27,7 @@ tab and phone width.
 | 5 | 0:23.29–0:29.92 | pan down: E £69.00; F £67.20 inc VAT, "Converted from £56.00 ex VAT at the quoted 20%" | "Mixed VAT: Mill F quotes ex VAT, so it is compared at its quoted 20% rate: £56.00 ex VAT is £67.20 inc VAT." |
 | 6 | 0:29.92–0:34.72 | held on the claim and cards | "£67.20 inc VAT is lower than Mill E's £69.00 inc VAT. No rate is ever assumed." |
 | 7 | 0:35.32–0:39.12 | `s5` page top, **S5** chip active | "Scenario S5: the VAT basis is not confirmed." |
-| 8 | 0:39.12–0:45.35 | pan down: "No ranking…"; P and Q "Quoted total £64.00 / £67.95, VAT not confirmed" | "Scott refuses to rank. Both totals stay visible (£64.00 and £67.95), marked "VAT not confirmed", but they are not compared." |
+| 8 | 0:39.12–0:45.35 | pan down: "No ranking…"; P and Q "Quoted total £64.00 / £67.95, VAT not confirmed" | "Scout refuses to rank. Both totals stay visible (£64.00 and £67.95), marked "VAT not confirmed", but they are not compared." |
 | 9 | 0:45.94–0:49.74 | `s4` page top, **S4** chip active | "Scenario S4: conflicting prices and an unmet minimum order." |
 | 10 | 0:49.74–0:57.16 | pan down: A £64.00; C "Not verified" (£15.50 vs £14.00); D "Excluded" (minimum £100) | "Conflicting price records (£15.50 vs £14.00) and an unmet £100 minimum order are named. With one verified mill, there is no ranking." |
 | 11 | 0:57.76–1:01.56 | `s3` page top, **S3** chip active | "Scenario S3: the same pack, written two ways." |
@@ -38,9 +38,9 @@ tab and phone width.
 | 16 | 1:22.90–1:28.52 | pan down: cards stacked, £64.00 and £67.95 | "At phone width the cards stack: £64.00 and £67.95 delivered, inc VAT." |
 | 17 | 1:29.11–1:32.92 | phone: page top, **S5** active | "Phone width, scenario S5: the VAT basis is not confirmed." |
 | 18 | 1:32.92–1:39.70 | pan down: P and Q "Quoted total …, VAT not confirmed" | "Unknown VAT at phone width: "Quoted total £64.00, VAT not confirmed"." |
-| 19 | 1:39.70–1:45.70 | End card (no caption) | "Scott MVP prototype", then "Fixed example orders · no live prices · synthetic scenarios are invented · Guided walkthrough recorded offline from the local demo page, 25 November 2026". |
+| 19 | 1:39.70–1:45.70 | End card (no caption) | "Scout MVP prototype", then "Fixed example orders · no live prices · synthetic scenarios are invented · Guided walkthrough recorded offline from the local demo page, 25 November 2026". |
 
-**End card:** the video in `docs/video/` ends with a plain "Scott MVP prototype" card.
+**End card:** the video in `docs/video/` ends with a plain "Scout MVP prototype" card.
 
 **Short cut (about 50 seconds):** rows 1–8 (S1, S2 and S5) and the end card.
 
