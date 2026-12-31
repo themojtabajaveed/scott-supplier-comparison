@@ -60,7 +60,7 @@ class Layout(unittest.TestCase):
         body = self.request('GET', '/about')[1]
         for href, label in ui.NAV:
             self.assertIn('<a href="%s">%s</a>' % (href, label), body)
-        self.assertIn('<h1>How Scott works</h1>', body)
+        self.assertIn('<h1>How Scout works</h1>', body)
         for word in ('Quoted', 'Partly quoted', 'Not found', 'Values disagree', 'Needs review'):
             self.assertIn('<dt>%s</dt>' % word, body)
 
@@ -136,7 +136,7 @@ class Layout(unittest.TestCase):
         self.assertIn(ui.RECORDED_BANNER, body)
         tech = body.index('<details class="tech">')
         self.assertLess(body.index('<h2>Summary'), tech)
-        self.assertLess(body.index('<h2>Page text Scott read</h2>'), tech)
+        self.assertLess(body.index('<h2>Page text Scout read</h2>'), tech)
         self.assertIn('an older engine version printed that date', body[tech:])
 
     def test_comparison_cells_carry_their_column_name_for_narrow_screens(self):
