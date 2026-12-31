@@ -272,7 +272,7 @@ class ConfirmationAndRun(LiveServer):
         self.assertIn('Engine report (live run)', page)
         self.assertIn('snapshot, 30 October 2026.', page)
         self.assertNotIn('older engine version', page)  # a new run's saved text is already dated correctly
-        self.assertIn(PAGE_TEXT, page)  # page text Scott read, behind a disclosure
+        self.assertIn(PAGE_TEXT, page)  # page text Scout read, behind a disclosure
         listing = self.request('GET', '/live')[1]  # saved live runs are listed on the live-runs page
         self.assertIn('href="%s"' % location, listing[listing.index('Saved live runs'):])
         home = self.request('GET', '/')[1]
