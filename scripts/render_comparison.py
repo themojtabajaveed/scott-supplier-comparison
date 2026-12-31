@@ -14,4 +14,4 @@ started=obj.get('live',{}).get('started') if isinstance(obj,dict) and isinstance
 as_of=None
 if started:
  d=datetime.fromisoformat(started);as_of='%d %s %d'%(d.day,d.strftime('%B'),d.year)
-print(render_comparison(rows,'Scott evidence comparison',as_of=as_of,sample=bool(isinstance(obj,dict) and obj.get('demo_fixture_only'))))
+print(render_comparison(rows,'Scout evidence comparison',as_of=as_of,sample=bool(isinstance(obj,dict) and obj.get('demo_fixture_only'))))
