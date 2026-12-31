@@ -200,7 +200,7 @@ def _recorded_quotes(site):
 def render(order, read, rec, syn):
     finding = ('Finding: the saved 30 October 2026 records are not included in this copy, so the recorded section '
                'shows no comparison.' if not rec[0] else None)
-    out = ['# Scott M1 comparison layer: offline demo', '',
+    out = ['# Scout M1 comparison layer: offline demo', '',
            'Order: %d x %s to %s. No network; standard library only.' % (order['quantity'], order['pack'], order['destination']), '',
            '## RECORDED (evidence)', '', RECORDED_LABEL if rec[0] else 'RECORDED EVIDENCE: not included in this copy.', '',
            finding or ('Finding: the saved 30 October 2026 records lack a structured price for every supplier (the runs '
